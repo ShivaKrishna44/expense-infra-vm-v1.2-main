@@ -5,15 +5,16 @@
 #   frontend.<domain>, backend.<domain>,
 #   mysql.<domain>                           -> private IPs (VM-to-VM traffic)
 # Change this if the course domain is a different zone.
-domain_name = "daws88s.online"
+domain_name = "vosukula.online"
 
 # Your public IP, /32. Re-check if your IP changes:
 #   curl -s https://checkip.amazonaws.com
-admin_cidr = "91.73.29.221/32"
+admin_cidr = "49.204.24.94/32"
 
 # Extra CIDRs that may scrape the exporter ports (admin_cidr and the VPC are
 # always allowed). E.g. a Prometheus server outside this VPC: ["198.51.100.7/32"]
-monitoring_cidrs = []
+#monitoring_cidrs = []
+monitoring_cidrs = ["100.58.121.68/32"]
 
 mysql_repo_url    = "https://github.com/ShivaKrishna44/expense-mysql-v1-main.git"
 backend_repo_url  = "https://github.com/ShivaKrishna44/expense-backend-v1-main.git"
@@ -37,3 +38,7 @@ backend_extra_env = {}
 #   ENABLE_DEBUG_API = "true"
 #   DEBUG_TOKEN      = "change-me-please"
 # }
+frontend_instance_type   = "t2.micro"
+backend_instance_type    = "t2.micro"
+mysql_instance_type      = "t2.micro"
+monitoring_instance_type = "t2.micro"
